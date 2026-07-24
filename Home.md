@@ -9,6 +9,7 @@ Welcome to the official documentation for **dex-parser-rust**, a high-performanc
 *   **[CLI Usage](./CLI-Usage)**: Comprehensive guide on command-line arguments and output formats.
 *   **[Library & API Reference](./API-Reference)**: How to integrate `dex-parser-rust` into your own Rust projects or other languages via FFI.
 *   **[Disassembly Guide](./Disassembly-Guide)**: Understanding the output format, labels, and integrated debug info.
+*   **[Web Integration Guide](./Web-Integration)**: How to build custom Web Analyzers using WASM.
 
 ---
 
