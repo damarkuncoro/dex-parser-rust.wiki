@@ -10,6 +10,7 @@ Welcome to the official documentation for **dex-parser-rust**, a high-performanc
 *   **[Library & API Reference](./API-Reference)**: How to integrate `dex-parser-rust` into your own Rust projects or other languages via FFI.
 *   **[Disassembly Guide](./Disassembly-Guide)**: Understanding the output format, labels, and integrated debug info.
 *   **[Web Integration Guide](./Web-Integration)**: How to build custom Web Analyzers using WASM.
+*   **[Performance Benchmarks](./Benchmarks)**: Empirical speed data vs official tools.
 
 ---
 
