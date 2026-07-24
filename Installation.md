@@ -1,8 +1,17 @@
 # Installation Guide 🛠️
 
-`dex-parser-rust` requires the Rust toolchain to be installed on your system.
+There are two ways to get `dex-parser-rust`: using pre-built binaries or building from source.
 
-## Prerequisites
+## 🚀 Option 1: Using Pre-built Binaries (Quickest)
+
+If you don't want to install Rust, you can download the compiled binaries directly:
+1. Go to the [Releases](https://github.com/damarkuncoro/dex-parser-rust/releases) page.
+2. Download the archive for your operating system (Linux, macOS, or Windows).
+3. Extract the archive and run the `dex-parser-rust` executable.
+
+---
+
+## 🛠️ Option 2: Building from Source
 
 - **Rust**: Version 1.70 or higher is recommended.
   - Install via [rustup.rs](https://rustup.rs/):
