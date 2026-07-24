@@ -11,6 +11,7 @@ Welcome to the official documentation for **dex-parser-rust**, a high-performanc
 *   **[Disassembly Guide](./Disassembly-Guide)**: Understanding the output format, labels, and integrated debug info.
 *   **[Web Integration Guide](./Web-Integration)**: How to build custom Web Analyzers using WASM.
 *   **[Performance Benchmarks](./Benchmarks)**: Empirical speed data vs official tools.
+*   **[Output Comparison](./Output-Comparison)**: Why our output is better for auditing.
 
 ---
 
