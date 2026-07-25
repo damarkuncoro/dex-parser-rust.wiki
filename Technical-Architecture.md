@@ -5,69 +5,74 @@ This document provides a formal architecture description for `dex-parser-rust`, 
 
 ---
 
-## 2. The Three Pillars of dex-parser-rust
-The entire design of the system is built upon three foundational pillars:
+## 2. The Four Pillars of dex-parser-rust
+The entire design of the system is built upon four foundational pillars:
 
-### I. High Performance (Parallelism)
-Leveraging modern multi-core hardware via **Rayon**. Unlike traditional single-threaded parsers, this engine parallelizes class processing, high-level linking, and bytecode disassembly, providing near-linear performance scaling with CPU core count.
+### I. High Performance (SIMD & Parallelism)
+Leveraging modern multi-core hardware via **Rayon** and **SIMD-accelerated** memory operations. The engine parallelizes class processing, linking, and disassembly, while using optimized low-level utilities like `memchr` and chunked-Adler32 for maximum throughput.
 
-### II. Safety & Efficiency (Zero-Copy)
-Utilizing Rust's ownership model to implement **Zero-Copy parsing**. Data (Strings, Types, Signatures) is referenced directly from the original buffer, minimizing heap allocations and eliminating memory vulnerabilities.
+### II. Safety & Efficiency (Zero-Copy & Tracking)
+Utilizing Rust's ownership model for **Zero-Copy parsing**. A built-in **Byte Tracking Engine** monitors the entire binary stream, ensuring every byte is accounted for and identifying hidden/unreferenced "dark data".
 
-### III. Radical Modularity (Atomic Parsing & Linking)
-Strict separation between **Physical Binary Extraction** (Atomic Parsers) and **Logical Symbol Resolution** (Linker Engine). This "Shared-Nothing" architecture ensures that components are highly independent and testable.
+### III. Modular SSOT (Single Source of Truth)
+A centralized **Intelligence Layer** (`AnalysisReport`) serves as the SSOT for all forensic findings. This modular design isolates parsing logic from security conclusions, allowing for rapid expansion of detection capabilities.
+
+### IV. Forensic Intelligence (Entropy & Scanning)
+Providing automated security insights through **Shannon Entropy analysis** (to detect packers) and **Automated Regex Scanning** (to detect URLs, IPs, and API Keys) directly at the byte level.
 
 ---
 
 ## 3. Architecture Viewpoints
 
 ### 3.1 Logical Viewpoint
-Focuses on the functional decomposition. The system is designed using the **Linker Pattern** and **Registry-based Opcodes**.
+Functional decomposition using the **Linker Pattern** and **Pre-compiled Modular Opcodes**.
 
 ### 3.2 Process Viewpoint
-Describes runtime behavior, specifically the multi-stage pipeline: **Extraction -> Validation -> Resolution -> Linking**.
+A multi-stage intelligence pipeline: **Extraction -> Validation -> Resolution -> Linking -> Forensic Tracking -> Analysis**.
 
 ### 3.3 Implementation Viewpoint
-Focuses on the organization of software modules. Includes **Auto-Versioning** via build scripts and **Cross-Language Interoperability** via FFI.
+Organization of software modules. Includes **Hybrid Compilation** (Native/WASM), **Parking-Lot Mutexes** for high-concurrency, and a **Modular Constant Registry**.
 
 ---
 
 ## 4. Architecture Views
 
 ### 4.1 Logical View
-- **`ValidationRule` Trait**: A rule-based engine for pluggable file integrity checks.
-- **`DexResolver` Trait**: Dependency Injection interface for zero-copy symbol resolution.
-- **`OpcodeTable`**: A modular reference for 100% of Dalvik opcodes.
-- **Public API**: Ergonomic entry points like `DexParser::parse(buffer)` and `DexParser::parse_file(path)`.
-- **C-ABI Export**: Stable FFI layer for integration with other languages.
+- **`ValidationRule`**: Rule-based engine for pluggable integrity checks.
+- **`ByteTracker`**: Bitset-based usage monitor for the binary stream.
+- **`DexLinker`**: Central hub for symbol binding and logical assembly.
+- **`AnalysisReport`**: The unified model for forensic and security indicators.
+- **`OpcodeRegistry`**: Pre-compiled Dalvik instruction metadata for O(1) lookup.
 
 ### 4.2 Process View (Data Pipeline)
 1. **Stage 1: Atomic Extraction**: Raw binary data is extracted into `RawModels`.
-2. **Stage 2: Rule-Based Validation**: Sequential execution of integrity rules.
-3. **Stage 3: Value Resolution**: Zero-copy resolution of descriptors.
-4. **Stage 4: Parallel Linking & Assembly**: Orchestrating the `DexLinker` cross-threads.
+2. **Stage 2: integrity Validation**: Parallel execution of rules.
+3. **Stage 4: Modular Linking**: Symbol binding with automated parameter resolution.
+4. **Stage 5: Forensic Tracking**: Mapping binary coverage to identify stealth payloads.
+5. **Stage 6: Intelligence Analysis**: Automated entropy calculation and data scanning.
 
 ### 4.3 Implementation View (Module Structure)
-- **`readers/`**: Low-level binary stream management.
-- **`parsers/`**: Atomic units with internal sub-modules.
-- **`linker/`**: The central hub for connecting raw indices into logical relations.
-- **`ffi.rs`**: The C-compatible bridge for external language support.
-- **`build.rs`**: Automatic versioning script for injecting Git metadata.
+- **`core/`**: Foundational logic (Constants, Instructions, Models, Linker).
+- **`readers/`**: Optimized binary stream management.
+- **`parsers/`**: Atomic units orchestrated by a centralized `MapProcessor`.
+- **`analysis/`**: Intelligence layer for semantic conclusions (Entropy, Scanner).
 
 ### 4.4 Deployment View
-- **APK/Multidex Support**: Integrated `ApkParser` for automatic ZIP extraction.
-- **Polyglot Deployment**: Available as a standalone CLI, a Rust library (Crates.io), or a Shared Object library (`cdylib`) for Python/C++/Java.
-- **CI/CD Pipeline**: Automated testing and cross-platform releases via GitHub Actions.
+- **Multi-Platform Native**: Optimized binaries via GitHub Actions.
+- **Web Sandbox**: Zero-install environment with **Tiered Forensic Alerting**.
+- **C-ABI Export**: Stable FFI layer for polyglot support.
 
 ---
 
 ## 5. Architecture Rationale
 - **Rust Language**: Chosen for memory safety and zero-cost abstractions.
-- **Rayon**: Selected for high-level data parallelism.
-- **C-ABI (FFI)**: Implemented to make the high-performance engine accessible to the wider developer ecosystem beyond Rust.
-- **Git-linked Versioning**: Ensured for binary traceability.
+- **Shannon Entropy**: Implemented as a data-agnostic packer detection method.
+- **Modular Constants**: Decoupled to avoid "God Object" anti-patterns.
+- **Zero-Copy Byte Regex**: Optimized for performance and memory efficiency.
 
 ---
 
 ## 6. Consistency and Completeness
-- Compliant with ISO 42010 by addressing stakeholders through documented viewpoints.
+- All logical traits are mapped to granular implementation files.
+- The architecture ensures 100% opcode coverage and strict error handling.
+- Compliant with ISO 42010.

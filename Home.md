@@ -36,3 +36,5 @@ The engine is built on three foundational pillars that ensure it stays relevant 
 | **JSON Export** | ✅ Built-in |
 | **C-ABI / FFI** | ✅ Yes |
 | **Inline Debug Info** | ✅ `.line` & `.local` |
+| **Parsing Speed** | 🚀 **~1.17 ms** |
+| **XREF Analysis** | 🚀 **~43.17 µs** |
